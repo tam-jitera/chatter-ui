@@ -1,5 +1,7 @@
 const extractErrorMessage = (err: any) => {
-  const errorMessage = err.graphQLErrors[0]?.extensions?.originalError?.message;
+  const graphQLError = err?.graphQLErrors?.[0] ?? err?.errors?.[0];
+  const errorMessage =
+    graphQLError?.extensions?.originalError?.message ?? graphQLError?.message;
   if (!errorMessage) {
     return;
   }

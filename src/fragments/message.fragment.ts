@@ -5,6 +5,7 @@ export const MessageFragment = graphql(`
     _id
     content
     createdAt
+    editedAt
     chatId
     user {
       ...UserFragment
