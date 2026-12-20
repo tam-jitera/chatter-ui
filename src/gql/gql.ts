@@ -15,7 +15,7 @@ import { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/
  */
 type Documents = {
     "\n  fragment ChatFragment on Chat {\n    _id\n    name\n    latestMessage {\n      ...MessageFragment\n    }\n  }\n": typeof types.ChatFragmentFragmentDoc,
-    "\n  fragment MessageFragment on Message {\n    _id\n    content\n    createdAt\n    chatId\n    user {\n      ...UserFragment\n    }\n  }\n": typeof types.MessageFragmentFragmentDoc,
+    "\n  fragment MessageFragment on Message {\n    _id\n    content\n    createdAt\n    editedAt\n    chatId\n    user {\n      ...UserFragment\n    }\n  }\n": typeof types.MessageFragmentFragmentDoc,
     "\n  fragment UserFragment on User {\n    _id\n    email\n    username\n    imageUrl\n  }\n": typeof types.UserFragmentFragmentDoc,
     "\n  mutation CreateChat($createChatInput: CreateChatInput!) {\n    createChat(createChatInput: $createChatInput) {\n      ...ChatFragment\n    }\n  }\n": typeof types.CreateChatDocument,
     "\n  mutation CreateMessage($createMessageInput: CreateMessageInput!) {\n    createMessage(createMessageInput: $createMessageInput) {\n      ...MessageFragment\n    }\n  }\n": typeof types.CreateMessageDocument,
@@ -25,10 +25,12 @@ type Documents = {
     "\n  query Me {\n    me {\n      ...UserFragment\n    }\n  }\n": typeof types.MeDocument,
     "\n  query Messages($chatId: String!, $skip: Int!, $limit: Int!) {\n    messages(chatId: $chatId, skip: $skip, limit: $limit) {\n      ...MessageFragment\n    }\n  }\n": typeof types.MessagesDocument,
     "\n  subscription messageCreated($chatIds: [String!]!) {\n    messageCreated(chatIds: $chatIds) {\n      ...MessageFragment\n    }\n  }\n": typeof types.MessageCreatedDocument,
+    "\n  subscription messageUpdated($chatIds: [String!]!) {\n    messageUpdated(chatIds: $chatIds) {\n      ...MessageFragment\n    }\n  }\n": typeof types.MessageUpdatedDocument,
+    "\n  mutation UpdateMessage($updateMessageInput: UpdateMessageInput!) {\n    updateMessage(updateMessageInput: $updateMessageInput) {\n      ...MessageFragment\n    }\n  }\n": typeof types.UpdateMessageDocument,
 };
 const documents: Documents = {
     "\n  fragment ChatFragment on Chat {\n    _id\n    name\n    latestMessage {\n      ...MessageFragment\n    }\n  }\n": types.ChatFragmentFragmentDoc,
-    "\n  fragment MessageFragment on Message {\n    _id\n    content\n    createdAt\n    chatId\n    user {\n      ...UserFragment\n    }\n  }\n": types.MessageFragmentFragmentDoc,
+    "\n  fragment MessageFragment on Message {\n    _id\n    content\n    createdAt\n    editedAt\n    chatId\n    user {\n      ...UserFragment\n    }\n  }\n": types.MessageFragmentFragmentDoc,
     "\n  fragment UserFragment on User {\n    _id\n    email\n    username\n    imageUrl\n  }\n": types.UserFragmentFragmentDoc,
     "\n  mutation CreateChat($createChatInput: CreateChatInput!) {\n    createChat(createChatInput: $createChatInput) {\n      ...ChatFragment\n    }\n  }\n": types.CreateChatDocument,
     "\n  mutation CreateMessage($createMessageInput: CreateMessageInput!) {\n    createMessage(createMessageInput: $createMessageInput) {\n      ...MessageFragment\n    }\n  }\n": types.CreateMessageDocument,
@@ -38,6 +40,8 @@ const documents: Documents = {
     "\n  query Me {\n    me {\n      ...UserFragment\n    }\n  }\n": types.MeDocument,
     "\n  query Messages($chatId: String!, $skip: Int!, $limit: Int!) {\n    messages(chatId: $chatId, skip: $skip, limit: $limit) {\n      ...MessageFragment\n    }\n  }\n": types.MessagesDocument,
     "\n  subscription messageCreated($chatIds: [String!]!) {\n    messageCreated(chatIds: $chatIds) {\n      ...MessageFragment\n    }\n  }\n": types.MessageCreatedDocument,
+    "\n  subscription messageUpdated($chatIds: [String!]!) {\n    messageUpdated(chatIds: $chatIds) {\n      ...MessageFragment\n    }\n  }\n": types.MessageUpdatedDocument,
+    "\n  mutation UpdateMessage($updateMessageInput: UpdateMessageInput!) {\n    updateMessage(updateMessageInput: $updateMessageInput) {\n      ...MessageFragment\n    }\n  }\n": types.UpdateMessageDocument,
 };
 
 /**
@@ -61,7 +65,7 @@ export function graphql(source: "\n  fragment ChatFragment on Chat {\n    _id\n 
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n  fragment MessageFragment on Message {\n    _id\n    content\n    createdAt\n    chatId\n    user {\n      ...UserFragment\n    }\n  }\n"): (typeof documents)["\n  fragment MessageFragment on Message {\n    _id\n    content\n    createdAt\n    chatId\n    user {\n      ...UserFragment\n    }\n  }\n"];
+export function graphql(source: "\n  fragment MessageFragment on Message {\n    _id\n    content\n    createdAt\n    editedAt\n    chatId\n    user {\n      ...UserFragment\n    }\n  }\n"): (typeof documents)["\n  fragment MessageFragment on Message {\n    _id\n    content\n    createdAt\n    editedAt\n    chatId\n    user {\n      ...UserFragment\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
@@ -98,6 +102,14 @@ export function graphql(source: "\n  query Messages($chatId: String!, $skip: Int
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  subscription messageCreated($chatIds: [String!]!) {\n    messageCreated(chatIds: $chatIds) {\n      ...MessageFragment\n    }\n  }\n"): (typeof documents)["\n  subscription messageCreated($chatIds: [String!]!) {\n    messageCreated(chatIds: $chatIds) {\n      ...MessageFragment\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  subscription messageUpdated($chatIds: [String!]!) {\n    messageUpdated(chatIds: $chatIds) {\n      ...MessageFragment\n    }\n  }\n"): (typeof documents)["\n  subscription messageUpdated($chatIds: [String!]!) {\n    messageUpdated(chatIds: $chatIds) {\n      ...MessageFragment\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation UpdateMessage($updateMessageInput: UpdateMessageInput!) {\n    updateMessage(updateMessageInput: $updateMessageInput) {\n      ...MessageFragment\n    }\n  }\n"): (typeof documents)["\n  mutation UpdateMessage($updateMessageInput: UpdateMessageInput!) {\n    updateMessage(updateMessageInput: $updateMessageInput) {\n      ...MessageFragment\n    }\n  }\n"];
 
 export function graphql(source: string) {
   return (documents as any)[source] ?? {};

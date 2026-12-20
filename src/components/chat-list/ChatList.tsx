@@ -6,6 +6,7 @@ import ChatListAdd from "./chat-list-add/ChatListAdd";
 import { useGetChats } from "../../hooks/useGetChats";
 import { usePath } from "../../hooks/usePath";
 import { useMessageCreated } from "../../hooks/useMessageCreated";
+import { useMessageUpdated } from "../../hooks/useMessageUpdated";
 import { PAGE_SIZE } from "../../constants/page-size";
 import InfiniteScroll from "react-infinite-scroller";
 import { useCountChats } from "../../hooks/useCountChats";
@@ -24,7 +25,14 @@ const ChatList = () => {
     countChats();
   }, [countChats]);
 
-  useMessageCreated({ chatIds: data?.chats.map((chat: any) => chat._id) || [] });
+  const chatIds = data?.chats.map((chat: any) => chat._id) || [];
+  const subscribedChatIds =
+    selectedChatId && !chatIds.includes(selectedChatId)
+      ? [...chatIds, selectedChatId]
+      : chatIds;
+
+  useMessageCreated({ chatIds });
+  useMessageUpdated({ chatIds: subscribedChatIds });
 
   useEffect(() => {
     const pathSplit = path.split("chats/");
@@ -78,6 +86,7 @@ const ChatList = () => {
                 })
                 .map((chat) => (
                   <ChatListItem
+                    key={chat._id}
                     chat={chat}
                     selected={chat._id === selectedChatId}
                   />
